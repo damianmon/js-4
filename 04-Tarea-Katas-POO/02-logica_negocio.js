@@ -10,14 +10,22 @@
 
 // Kata 21: Usuario
 class Usuario {
-  constructor(nombre, email) {}
+  constructor(nombre, email) {
+    this.nombre = nombre;
+    this.email = email;
+  }
 }
 
 // Kata 22: Admin
 class Admin extends Usuario {
-  constructor(nombre, email) {}
+  constructor(nombre, email) {
+    super(nombre, email);
+  }
 
-  banearUsuario(usuario) {}
+  banearUsuario(usuario) {
+    usuario.baneado = true;
+    return usuario;
+  }
 }
 
 // Kata 23: Suscripcion
@@ -25,31 +33,58 @@ class Suscripcion {
   #plan;
   #vencimiento;
 
-  constructor(plan, vencimiento) {}
+  constructor(plan, vencimiento) {
+    this.#plan = plan;
+    this.#vencimiento = new Date(vencimiento);
+  }
 
-  renovar(diasExtra) {}
+  renovar(diasExtra) {
+    this.#vencimiento.setDate(this.#vencimiento.getDate() + diasExtra);
+    return this.#vencimiento;
+  }
 
-  get plan() {}
+  get plan() {
+    return this.#plan;
+  }
 
-  get vencimiento() {}
+  get vencimiento() {
+    return this.#vencimiento;
+  }
 }
 
 // Kata 24: Perfil
 class Perfil {
-  constructor(datos) {}
+  constructor(datos) {
+    this.datos = datos;
+  }
 
-  actualizarDatos(nuevosDatos) {}
+  actualizarDatos(nuevosDatos) {
+    this.datos = { ...this.datos, ...nuevosDatos };
+    return this.datos;
+  }
 }
 
 // Kata 25: Auth
 class Auth {
   #usuarios;
 
-  constructor() {}
+  constructor() {
+    this.#usuarios = [];
+  }
 
-  registrar(nombre, email, password) {}
+  registrar(nombre, email, password) {
+    const nuevoUsuario = { nombre, email, password };
+    this.#usuarios.push(nuevoUsuario);
+    return nuevoUsuario;
+  }
 
-  login(email, password) {}
+  login(email, password) {
+    const usuario = this.#usuarios.find(
+      (u) => u.email === email && u.password === password,
+    );
+
+    return usuario || null;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -58,36 +93,77 @@ class Auth {
 
 // Kata 26 y 28: Personaje
 class Personaje {
-  constructor(nombre, hp, ataque) {}
+  constructor(nombre, hp, ataque) {
+    this.nombre = nombre;
+    this.hp = hp;
+    this.ataque = ataque;
+  }
 
-  atacar(objetivo) {}
+  atacar(objetivo) {
+    objetivo.hp -= this.ataque;
+
+    if (objetivo.hp < 0) {
+      objetivo.hp = 0;
+    }
+    return objetivo.hp;
+  }
 }
 
 // Kata 27: Enemigo
 class Enemigo {
   #loot;
 
-  constructor(nombre, hp, ataque, loot) {}
+  constructor(nombre, hp, ataque, loot) {
+    this.nombre = nombre;
+    this.hp = hp;
+    this.ataque = ataque;
+    this.#loot = loot;
+  }
 
-  atacar(objetivo) {}
+  atacar(objetivo) {
+    objetivo.hp -= this.ataque;
 
-  morir() {}
+    if (objetivo.hp < 0) {
+      objetivo.hp = 0;
+    }
+    return objetivo.hp;
+  }
+
+  morir() {
+    return this.#loot;
+  }
 }
 
 // Kata 29: Inventario
 class Inventario {
-  constructor() {}
+  constructor() {
+    this.items = [];
+  }
 
-  agarrarItem(item) {}
+  agarrarItem(item) {
+    this.items.push(item);
+  }
 
-  usarItem(nombre, personaje) {}
+  usarItem(nombre, personaje) {
+    const index = this.items.findIndex((i) => i.nombre === nombre);
+    if (index === -1) return null;
+    const item = this.items[index];
+
+    return personaje;
+  }
 }
 
 // Kata 30: Pocion
 class Pocion {
-  constructor(nombre, cantidad) {}
+  constructor(nombre, cantidad) {
+    this.nombre = nombre;
+    this.cantidad = cantidad;
+  }
 
-  usar(personaje) {}
+  usar(personaje) {
+    personaje.hp += this.cantidad;
+    return personaje.hp;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -96,9 +172,21 @@ class Pocion {
 
 // Kata 31 y 32: Producto
 class Producto {
-  constructor(id, nombre, precio, stock) {}
+  constructor(id, nombre, precio, stock) {
+    this.id = id;
+    this.nombre = nombre;
+    this.precio = precio;
+    this.stock = stock;
+  }
 
-  vender(cantidad) {}
+  vender(cantidad) {
+    if (cantidad > this.stock) {
+      throw new Error("Stock Insuficiente");
+    }
+    this.stock -= cantidad;
+
+    return this.precio * cantidad;
+  }
 }
 
 // Katas 33-35: Carrito
@@ -106,15 +194,47 @@ class Carrito {
   #productos;
   #descuento;
 
-  constructor() {}
+  constructor() {
+    this.#productos = [];
+    this.#descuento = 0;
+  }
 
-  agregar(producto, cantidad = 1) {}
+  agregar(producto, cantidad = 1) {
+    if (cantidad <= 0) return;
 
-  calcularTotal() {}
+    const existente = this.#productos.find(
+      (p) => p.producto.id === producto.id,
+    );
 
-  aplicarCupon(codigo) {}
+    if (existente) {
+      existente.cantidad += cantidad;
+    } else {
+      this.#productos.push({ producto, cantidad });
+    }
+  }
 
-  get productos() {}
+  calcularTotal() {
+    let total = this.#productos.reduce((acc, item) => {
+      return acc + item.producto.precio * item.cantidad;
+    }, 0);
+
+    return total - total * this.#descuento;
+  }
+
+  aplicarCupon(codigo) {
+    const cupones = {
+      DESCUENTO: 0.1,
+      DESCUENTO: 0.2,
+    };
+
+    if (cupones[codigo]) {
+      this.#descuento = cupones[codigo];
+    }
+  }
+
+  get productos() {
+    return this.#productos;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -123,33 +243,78 @@ class Carrito {
 
 // Kata 36: Mesa
 class Mesa {
-  constructor(numero, capacidad) {}
+  constructor(numero, capacidad) {
+    this.numero = numero;
+    this.capacidad = capacidad;
+  }
 }
 
 // Katas 37 y 38: Pedido
 class Pedido {
   #platos;
 
-  constructor(mesa) {}
+  constructor(mesa) {
+    this.mesa = mesa;
+    this.#platos = [];
+    this.cerrado = false;
+  }
 
-  agregarPlato(nombre, precio) {}
+  agregarPlato(nombre, precio) {
+    if (this.cerrado) {
+      throw new Error("La mesa ya esta cerrada");
+    }
 
-  cerrarMesa() {}
+    this.#platos.push({ nombre, precio });
+  }
 
-  get platos() {}
+  cerrarMesa() {
+    this.cerrado = true;
+
+    const total = this.#platos.reduce((acc, plato) => {
+      return acc + plato.precio;
+    }, 0);
+
+    return total;
+  }
+
+  get platos() {
+    return this.#platos;
+  }
 }
 
 // Katas 39 y 40: Restaurante
 class Restaurante {
-  constructor() {}
+  constructor() {
+    this.mesas = [];
+    this.totalDia = 0;
+  }
 
-  agregarMesa(mesa) {}
+  agregarMesa(mesa) {
+    this.mesas.push({
+      ...mesa,
+      ocupada: false,
+    });
+  }
 
-  buscarMesaLibre(comensales) {}
+  buscarMesaLibre(comensales) {
+    const mesa = this.mesas.find(
+      (m) => !m.ocupada && m.capacidad >= comensales,
+    );
 
-  cerrarCuenta(total) {}
+    if (mesa) {
+      mesa.ocupada = true;
+      return mesa;
+    }
+    return null;
+  }
 
-  recaudacionDelDia() {}
+  cerrarCuenta(total) {
+    this.totalDia += total;
+  }
+
+  recaudacionDelDia() {
+    return this.totalDia;
+  }
 }
 
 module.exports = {

@@ -10,43 +10,76 @@
 
 // Kata 1: Contador
 class Contador {
-  constructor() {}
+  constructor() {
+    this.valor = 0;
+  }
 
-  incrementar() {}
+  incrementar() {
+    this.valor++;
+    return this.valor;
+  }
 
-  decrementar() {}
+  decrementar() {
+    this.valor--;
+    return this.valor;
+  }
 
-  reset() {}
+  reset() {
+    this.valor = 0;
+    return this.valor;
+  }
 }
 
 // Kata 2: Calculadora
 class Calculadora {
-  sumar(a, b) {}
+  sumar(a, b) {
+    this.valor = a + b;
+    return a + b;
+  }
 
-  restar(a, b) {}
+  restar(a, b) {
+    this.valor = a - b;
+    return a - b;
+  }
 
-  multiplicar(a, b) {}
+  multiplicar(a, b) {
+    this.valor = a * b;
+    return a * b;
+  }
 
-  dividir(a, b) {}
+  dividir(a, b) {
+    this.valor = a / b;
+    return a / b;
+  }
 }
 
 // Kata 3: Validador
 class Validador {
-  esEmail(valor) {}
+  esEmail(valor) {
+    return valor.includes("@") && valor.includes(".");
+  }
 
-  esPasswordFuerte(valor) {}
+  esPasswordFuerte(valor) {
+    return valor.length >= 8 && /[a-zA-Z]/.test(valor) && /\d/.test(valor);
+  }
 }
 
 // Kata 4: Conversor
 class Conversor {
-  celsiusAFahrenheit(celsius) {}
+  celsiusAFahrenheit(celsius) {
+    return (celsius * 9) / 5 + 32;
+  }
 
-  kmAMillas(km) {}
+  kmAMillas(km) {
+    return km * 0.621371;
+  }
 }
 
 // Kata 5: Generador
 class Generador {
-  numeroAleatorio(min, max) {}
+  numeroAleatorio(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -57,24 +90,44 @@ class Generador {
 class CuentaBancaria {
   #saldo;
 
-  constructor(saldoInicial = 0) {}
+  constructor(saldoInicial = 0) {
+    this.#saldo = saldoInicial;
+  }
 
-  depositar(cantidad) {}
+  depositar(cantidad) {
+    if (cantidad > 0) {
+      this.#saldo += cantidad;
+    }
+    return this.#saldo;
+  }
 
-  retirar(cantidad) {}
+  retirar(cantidad) {
+    if (cantidad > 0 && cantidad <= this.#saldo) {
+      this.#saldo -= cantidad;
+    }
+    return this.#saldo;
+  }
 
-  get saldo() {}
+  get saldo() {
+    return this.#saldo;
+  }
 }
 
 // Kata 8: Termostato
 class Termostato {
   #temperatura;
 
-  constructor(temperaturaInicial = 20) {}
+  constructor(temperaturaInicial = 20) {
+    this.#temperatura = temperaturaInicial;
+  }
 
-  get temperatura() {}
+  get temperatura() {
+    return this.#temperatura;
+  }
 
-  set temperatura(valor) {}
+  set temperatura(valor) {
+    this.#temperatura = valor;
+  }
 }
 
 // Kata 9: Reloj
@@ -82,13 +135,31 @@ class Reloj {
   #hora;
   #minuto;
 
-  constructor(hora = 0, minuto = 0) {}
+  constructor(hora = 0, minuto = 0) {
+    this.#hora = hora;
+    this.#minuto = minuto;
+  }
 
-  avanzarMinuto() {}
+  avanzarMinuto() {
+    this.#minuto++;
 
-  get hora() {}
+    if (this.#minuto === 60) {
+      this.#minuto = 0;
+      this.#hora++;
 
-  get minuto() {}
+      if (this.#hora === 24) {
+        this.#hora = 0;
+      }
+    }
+  }
+
+  get hora() {
+    return this.#hora;
+  }
+
+  get minuto() {
+    return this.#minuto;
+  }
 }
 
 // Kata 10: CajaFuerte
@@ -96,9 +167,17 @@ class CajaFuerte {
   #password;
   #secreto;
 
-  constructor(password, secreto) {}
+  constructor(password, secreto) {
+    this.#password = password;
+    this.#secreto = secreto;
+  }
 
-  abrir(intento) {}
+  abrir(intento) {
+    if (intento === this.#password) {
+      return this.#secreto;
+    }
+    return null;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -109,15 +188,25 @@ class CajaFuerte {
 class Pila {
   #items;
 
-  constructor() {}
+  constructor() {
+    this.#items = [];
+  }
 
-  apilar(elemento) {}
+  apilar(elemento) {
+    this.#items.push(elemento);
+  }
 
-  desapilar() {}
+  desapilar() {
+    return this.#items.pop();
+  }
 
-  verTope() {}
+  verTope() {
+    return this.#items[this.#items.length - 1];
+  }
 
-  estaVacia() {}
+  estaVacia() {
+    return this.#items.length === 0;
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -128,15 +217,25 @@ class Pila {
 class Cola {
   #elementos;
 
-  constructor() {}
+  constructor() {
+    this.#elementos;
+  }
 
-  encolar(elemento) {}
+  encolar(elemento) {
+    this.#elementos.push(elemento);
+  }
 
-  desencolar() {}
+  desencolar() {
+    return this.#elementos.shift();
+  }
 
-  frente() {}
+  frente() {
+    return this.#elementos[0];
+  }
 
-  tamano() {}
+  tamano() {
+    return this.#elementos.length;
+  }
 }
 
 module.exports = {
